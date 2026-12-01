@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Open in SHORTCIRCLE</title><link rel="stylesheet" href="style.css"></head><body>
+<h1>SHORTCIRCLE</h1>
+<p id="msg">Opening in the app...</p>
+<p><a id="open" href="#">Open in SHORTCIRCLE</a></p>
+<p>If nothing happens, make sure the SHORTCIRCLE app is installed on this phone.</p>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var t = q.get("t") || "", id = q.get("id") || "";
+  var ok = /^(post|user|video)$/.test(t) && /^[A-Za-z0-9-]{1,64}$/.test(id);
+  var a = document.getElementById("open");
+  if (!ok) {
+    document.getElementById("msg").textContent = "This link is not valid.";
+    a.style.display = "none";
+    return;
+  }
+  a.href = "shortcircle://open?t=" + t + "&id=" + id;
+  window.location.href = a.href;
+})();
+</script>
+</body></html>
