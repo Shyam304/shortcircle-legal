@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Security check - SHORTCIRCLE</title>
+<style>
+  html,body{margin:0;padding:0;background:transparent;font-family:system-ui,-apple-system,Roboto,sans-serif}
+  .box{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:200px;gap:12px;padding:8px}
+  #msg{font-size:13px;color:#777;text-align:center}
+</style>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=scLoad&render=explicit" async defer></script>
+</head>
+<body>
+<div class="box">
+  <div id="w"></div>
+  <div id="msg">Loading security check...</div>
+</div>
+<script>
+  var SITE_KEY = "0x4AAAAAAGcgZnz_6VdwI7ue";
+  function msg(t){ document.getElementById("msg").textContent = t; }
+  function done(token){
+    msg("Verified ✓");
+    if (window.ScCaptcha && window.ScCaptcha.token) { window.ScCaptcha.token(token); }
+  }
+  window.scLoad = function(){
+    msg("");
+    turnstile.render("#w", {
+      sitekey: SITE_KEY,
+      theme: "auto",
+      "refresh-expired": "auto",
+      callback: done,
+      "error-callback": function(){ msg("Security check failed. Please close and try again."); },
+      "expired-callback": function(){ msg("Check expired. Please try again."); }
+    });
+  };
+</script>
+</body>
+</html>
